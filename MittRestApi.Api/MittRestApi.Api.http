@@ -1,0 +1,45 @@
+@MittRestApi.Api_HostAddress = http://localhost:5126
+
+### Hent alle tasks
+GET {{MittRestApi.Api_HostAddress}}/task
+Accept: application/json
+
+### Hent en spesifikk task (bytt 1 til ønsket id)
+GET {{MittRestApi.Api_HostAddress}}/task/1
+Accept: application/json
+
+### Opprett ny task (data sendes nå i body som JSON)
+POST {{MittRestApi.Api_HostAddress}}/task
+Content-Type: application/json
+
+{
+  "title": "Kjøpe melk",
+  "description": "Ikke glem brød også",
+  "dueDate": "2026-12-01"
+}
+
+### Test validering, tom tittel (skal feile)
+POST {{MittRestApi.Api_HostAddress}}/task
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Skal feile",
+  "dueDate": "2026-12-01"
+}
+
+### Test validering, dato i fortiden (skal feile)
+POST {{MittRestApi.Api_HostAddress}}/task
+Content-Type: application/json
+
+{
+  "title": "Tidsreise",
+  "description": "Skal feile",
+  "dueDate": "2020-01-01"
+}
+
+### Marker task som ferdig (bytt 1 til ønsket id)
+PATCH {{MittRestApi.Api_HostAddress}}/task/complete/1
+
+### Slett task (bytt 1 til ønsket id)
+DELETE {{MittRestApi.Api_HostAddress}}/task/1
